@@ -1,0 +1,78 @@
+{
+ "publisher": "Service-Public.gouv.fr / DILA",
+ "licence": "Licence Ouverte 2.0",
+ "sources": [
+  {
+   "id": "F1248",
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1248",
+   "reader": "dila",
+   "reuse": "text"
+  },
+  {
+   "id": "F10449",
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F10449",
+   "reader": "dila",
+   "reuse": "text"
+  },
+  {
+   "id": "F640",
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F640",
+   "reader": "dila",
+   "reuse": "text"
+  },
+  {
+   "id": "F15868",
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F15868",
+   "reader": "dila",
+   "reuse": "text"
+  },
+  {
+   "id": "F389",
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F389",
+   "reader": "dila",
+   "reuse": "text"
+  },
+  {
+   "id": "F2513",
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2513",
+   "reader": "dila",
+   "reuse": "text"
+  },
+  {
+   "id": "F1881",
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1881",
+   "reader": "dila",
+   "reuse": "text"
+  },
+  {
+   "id": "F248",
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F248",
+   "reader": "dila",
+   "reuse": "text"
+  },
+  {
+   "id": "F13277",
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F13277",
+   "reader": "dila",
+   "reuse": "text"
+  },
+  {
+   "id": "F33963",
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33963",
+   "reader": "dila",
+   "reuse": "text"
+  },
+  {
+   "id": "F2048",
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2048",
+   "reader": "dila",
+   "reuse": "text"
+  },
+  {
+   "id": "F245",
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F245",
+   "reader": "dila",
+   "reuse": "text"
+  }
+ ]
+}

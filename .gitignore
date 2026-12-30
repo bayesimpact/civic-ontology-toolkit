@@ -1,0 +1,16 @@
+__pycache__/
+*.egg-info/
+.venv/
+dist/
+build/
+.env*
+local/
+*.db
+*.sqlite*
+pending/
+.ipynb_checkpoints/
+
+recordings/
+claims/
+reviews/
+.pytest_cache/

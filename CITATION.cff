@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Civic Ontology"
+abstract: >-
+  A method and toolkit for maintaining public information as source code:
+  facts with their source, conditions, evidence, dates and dependencies.
+type: software
+message: >-
+  Please cite Civic Ontology and the original sources when reusing the toolkit or research.
+authors:
+  - name: "Bayes Impact"
+    website: "https://www.bayesimpact.org"
+license: MIT
+repository-code: "https://github.com/bayesimpact/civic-ontology-toolkit"
+url: "https://www.bayesimpact.org/research/#civic-ontology"
+keywords:
+  - public information
+  - ontology
+  - public services
+  - open research

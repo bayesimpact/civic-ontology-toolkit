@@ -1,0 +1,30 @@
+{
+  "ontology": {
+    "version": "1",
+    "relations": {
+      "opens": "Opening time of a service under stated conditions"
+    }
+  },
+  "source": {
+    "id": "opening",
+    "scope": "example-town",
+    "url": "https://town.example/opening",
+    "captured_at": "2026-01-02T00:00:00Z",
+    "text": "Town hall opens at 10:00 on Saturdays."
+  },
+  "batch": {
+    "schema": "dafaf0279c6c461037bd5ec5f7f1d81446301e58e770d432b614456f99d801cb",
+    "document": "opening",
+    "scope": "example-town",
+    "sha256": "1352ce6e5145812b47ef34feb4ee0c902ec3c949cd449f4f4478d9429019c73b",
+    "claims": [
+      {
+        "relation": "opens",
+        "subject": "Town hall",
+        "object": "10:00",
+        "conditions": "Saturdays",
+        "quote": "Town hall opens at 10:00 on Saturdays."
+      }
+    ]
+  }
+}

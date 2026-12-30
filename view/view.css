@@ -1,0 +1,71 @@
+/* Civic Ontology. Bayes Impact, MIT License. The host page sets --co-accent, --co-ink, --co-line and --co-paper if it wants its own colours. */
+.co { --ink: var(--co-ink, #1f1d2b); --line: var(--co-line, #d9d6e2); --accent: var(--co-accent, #45347f); --paper: var(--co-paper, #fff); color: var(--ink); font-size: 1rem; line-height: 1.5; container-type: inline-size }
+.co *, .co *::before { box-sizing: border-box }
+.co [hidden] { display: none !important }
+.co a { color: var(--accent); overflow-wrap: anywhere }
+.co small { display: block; white-space: normal; font-size: .85rem; color: color-mix(in srgb, var(--ink) 78%, var(--paper)) }
+.co em { font-style: normal; color: color-mix(in srgb, var(--ink) 72%, var(--paper)) }
+.co-sum { font-size: 1.1rem; margin: 0 0 .75rem }
+.co-bar { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; margin: 0 0 1.5rem; padding: 0 }
+.co-bar li { margin: 0; padding: .4rem .7rem; border-radius: 6px; font-size: .9rem; white-space: nowrap }
+.co-good { background: #e0f0e5; color: #17502c }
+.co-warn { background: #fdeccb; color: #6b4300 }
+.co-bad { background: #fbe0dd; color: #8a1f14 }
+.co-mute { background: #ebe9ef; color: #46424f }
+.co-tabs { display: flex; gap: .25rem; border-bottom: 1px solid var(--line); margin-bottom: 1.25rem; overflow-x: auto }
+.co-tabs button { font: inherit; background: none; border: 0; border-bottom: 3px solid transparent; border-radius: 0; padding: .6rem .9rem; min-height: 44px; color: inherit; cursor: pointer; white-space: nowrap }
+.co-tabs [aria-selected=true] { border-color: var(--accent); font-weight: 600 }
+.co-tools { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; margin-bottom: 1rem }
+.co-tools label { display: grid; gap: .25rem; font-size: .9rem; min-width: 0; max-width: 100% }
+.co-tools select { width: 100% }
+.co-tools input, .co-tools select { font: inherit; font-size: 1rem; min-height: 44px; padding: .4rem .7rem; border: 1px solid color-mix(in srgb, var(--ink) 55%, var(--paper)); border-radius: 8px; background: var(--paper); color: inherit; max-width: 100% }
+.co :is(button, input, select, a):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+.co-scroll { overflow-x: auto }
+.co-table { width: 100%; border-collapse: collapse; font-size: .95rem }
+.co-table :is(th, td) { text-align: left; vertical-align: top; padding: .7rem .8rem .7rem 0; border-bottom: 1px solid var(--line); font-weight: 400 }
+.co-table thead th { font-size: .85rem; white-space: nowrap }
+.co-table tbody th span, .co-table tbody th a { font-weight: 600 }
+.co-table tbody th { min-width: 10rem }
+.co-url { min-width: 9rem }
+.co-table td:nth-child(2) { min-width: 8.5rem }
+.co-table td:last-child { min-width: 5rem }
+.co-state { display: inline-block; padding: .15rem .55rem; border-radius: 6px; font-size: .85rem }
+.co-more { font: inherit; min-height: 44px; margin-top: 1rem; padding: .5rem 1rem; border: 1px solid var(--accent); border-radius: 8px; background: none; color: var(--accent); cursor: pointer }
+.co-links { display: grid; grid-template-columns: minmax(0, 1fr) 5rem minmax(11rem, auto) 5rem minmax(0, 1fr); align-items: center }
+.co-links ul { list-style: none; margin: 0; padding: 0 }
+.co-links li { height: 58px; margin: 0; display: grid; align-content: center; line-height: 1.25; padding: 0 .5rem }
+.co-links li span { overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; font-size: .92rem }
+.co-links ul:first-child li { text-align: right }
+.co-links svg { width: 100%; fill: none; stroke: var(--accent); stroke-width: 2; opacity: .45 }
+.co-links path { vector-effect: non-scaling-stroke }
+.co-heart { display: grid; gap: .3rem; justify-items: center; text-align: center; padding: 1rem; border: 2px solid var(--accent); border-radius: 12px; background: var(--paper); max-width: 18rem; overflow-wrap: anywhere }
+.co-heart strong { font-size: 1.1rem }
+.co-heart span { font-size: .9rem }
+.co-todo { margin: 0 0 1.75rem; background: none; color: inherit }
+.co-todo h3 { margin: 0; font-size: 1.1rem }
+.co-todo h3 span { font-weight: 400; font-size: .9rem; margin-left: .4rem }
+.co-todo p { margin: .2rem 0 .6rem }
+.co-todo ul { list-style: none; margin: 0; padding: 0 }
+.co-todo li { margin: 0; padding: .55rem 0; border-top: 1px solid var(--line) }
+.co-foot { margin-top: 1.5rem; font-size: .85rem }
+/* The room the host page gives, not the size of the screen. */
+@container (max-width: 960px) {
+  .co-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .co-table, .co-table :is(tbody, tr, th, td) { display: block }
+  .co-table tr { border-bottom: 1px solid var(--line); padding: .8rem 0 }
+  .co-table :is(th, td) { border: 0; padding: .15rem 0; min-width: 0 !important }
+  .co-table td[data-t] { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); column-gap: .5rem; overflow-wrap: anywhere }
+  .co-table td[data-t]::before { content: attr(data-t); font-size: .85rem; grid-row: 1 / span 3 }
+  .co-table td[data-t] > * { grid-column: 2; justify-self: start }
+  .co-links { grid-template-columns: 1fr; gap: .75rem }
+  .co-links svg { display: none }
+  .co-links ul:first-child li { text-align: left }
+  .co-links li { height: auto; padding: .4rem 0; border-top: 1px solid var(--line) }
+  .co-heart { max-width: none }
+}
+
+.co .co-notice { padding: .75rem 1rem; border: 1px solid currentColor; border-radius: .4rem; font-weight: 600 }
+.co .co-when { color: inherit; font-weight: 600 }
+.co details { margin-top: .35rem; font-size: .85em }
+.co summary { cursor: pointer }
+.co blockquote { margin: .35rem 0 0; padding-left: .75rem; border-left: 2px solid currentColor }
