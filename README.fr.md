@@ -1,20 +1,80 @@
 # Civic Ontology
 
-![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+**Bayes Impact** · Document de travail v0.4 · Décembre 2026 · [Code MIT](LICENSE)
+
+**Français** · [English](README.md)
+
+[Document de travail](https://www.bayesimpact.org/documents/civic-ontology-preprint.fr.pdf) · [Méthode](https://www.bayesimpact.org/documents/civic-ontology-white-paper.fr.pdf) · [Fronts de Pareto](#fronts-de-pareto) · [Prise en main](#prise-en-main)
 
 **Une boîte à outils open source pour tenir l’information publique à jour comme du code source.**
 
-Une mairie ferme désormais à 16 h. La page des passeports reprend le nouvel horaire. Mais peut-on encore distribuer le dernier ticket à 16 h 30 ? Civic Ontology indique que l’heure du dernier ticket doit être vérifiée.
+Une mairie avance sa fermeture à 16 h. La page des passeports est à jour, mais le dernier ticket est toujours annoncé à 16 h 30. Civic Ontology relie chaque règle à sa source et signale les pages à revoir.
 
-## À propos de Bayes Impact
+**715 379 pages examinées en France.** Les modèles ont lu 56 048 pages en entier et proposé 548 774 faits candidats, chacun rattaché à une phrase source. Leur exactitude reste à vérifier.
 
-[Bayes Impact](https://www.bayesimpact.org/fr/) est une association technologique qui construit de l’IA pour les personnes qui ont besoin d’aide et celles qui les accompagnent. [Bayes Platform](https://www.bayesimpact.org/fr/platform/) aide les institutions publiques et les associations à construire leurs propres assistants.
+![La quatrième tranche de 10 000 pages apporte encore 62 932 nouveaux intitulés, contre 73 190 dans la première.](docs/images/labels-fr.svg)
+
+*Un même service peut avoir plusieurs noms. La quatrième tranche apporte encore 62 932 intitulés nouveaux, dont certains ne diffèrent que par l’orthographe.*
+
+## Inventaire du 28 décembre 2026
+
+Le [document de travail](https://www.bayesimpact.org/documents/civic-ontology-preprint.fr.pdf) et le [livre blanc méthodologique](https://www.bayesimpact.org/documents/civic-ontology-white-paper.fr.pdf) présentent les travaux de décembre 2026. Les [données agrégées](notebooks/data/README.md) permettent de retracer les figures 3b et 6. Les figures 4 et 5 sont reproduites directement depuis le PDF. Voir aussi [Civic Ontology](https://www.bayesimpact.org/fr/research/civic-ontology/) et [Data Points](https://github.com/bayesimpact/datapoints).
+
+| | France | Europe |
+|---|---|---|
+| Sites publics | 17 489 avec des pages collectées | 26 159 recensés dans sept pays |
+| Pages où l'on cherche d'anciennes règles | 715 379 | 27 049 premières pages collectées |
+| Pages lues en entier par un modèle | 56 048 | Non renseigné |
+| Faits candidats relevés avec leur phrase source | 548 774 | Non renseigné |
+| Ontologie | 42 types, 180 propriétés, 39 relations | Essayée sur 200 pages britanniques |
+
+*Au 28 décembre 2026. Certains sites refusent d'être lus par un programme et nous les laissons de côté. Il s’agit de volumes de la chaîne de traitement, pas de faits validés indépendamment. Le corpus sous-jacent n’est pas diffusé ici : le texte des pages appartient à ses éditeurs.*
+
+Le [relevé européen du 29 décembre](https://www.bayesimpact.org/fr/research/civic-ontology/#reach) porte le total à **30 852 premières pages collectées**. Les benchmarks ci-dessous conservent les échantillons du document de travail.
+
+## Fronts de Pareto
+
+### Quel modèle pour quelle tâche ?
+
+Les [figures 4 et 5](https://www.bayesimpact.org/documents/civic-ontology-preprint.fr.pdf#page=3) comparent les coûts et les scores par tâche. Les scores mesurent un accord avec une référence construite par des modèles. Certains juges participent aussi au classement. Le [notebook 9](notebooks/09_choose_a_model.ipynb) illustre la méthode avec des valeurs fictives.
+
+Le **front de Pareto** relie les meilleures options observées pour chaque budget. En allant vers la droite, le coût augmente sur une échelle logarithmique. Plus le point est haut, meilleur est le score. Les axes verticaux sont tronqués.
+
+![Extraction sur 830 pages et construction de dix ontologies par modèle. Le score de construction combine couverture et exactitude sur 600 paires, selon une formule définie après les premiers résultats.](docs/images/pareto-4-fr.png)
+
+![Classement de 600 faits et vérification de 300 alertes. Coût par opération en centimes de dollar au 26 décembre 2026.](docs/images/pareto-5-fr.png)
+
+## Onze comparaisons
+
+**Que rapporte une deuxième lecture ?** Sur 500 pages, une deuxième lecture par le même modèle augmente de **2,8 points** la part des faits candidats retrouvés dans la référence (intervalle à 95 % de +2,2 à +3,5). Cette référence a été construite par des modèles. L’exactitude des faits reste à vérifier par des personnes.
+
+![Onze comparaisons exploratoires avec intervalles à 95 %. Six excluent zéro, cinq l’incluent.](docs/images/experiments-fr.svg)
+
+Sur les tâches mesurées, une deuxième lecture trouve davantage de faits candidats par rapport à la référence construite par les modèles que l’auto-vérification. Donner l’ontologie pendant la lecture augmente aussi la couverture mesurée. Fusionner dix brouillons la réduit. Six intervalles sur onze excluent zéro, sans correction pour comparaisons multiples. Cela ne démontre pas l’exactitude des faits supplémentaires sans validation indépendante. [Notebook 10](notebooks/10_where_the_next_cent_goes.ipynb)
+
+### Quand s'arrêter de lire ?
+
+L’expérience sur le schéma compare un brouillon tiré de 500 pages à un autre tiré de 4 000 : écart mesuré de −1,2 point de couverture (intervalle à 95 % : −3,7 à +0,9), sans démonstration d’équivalence. [Notebook 11](notebooks/11_when_to_stop_reading.ipynb)
+
+### Comment trouver une règle qui a changé, sans liste des règles ?
+
+On groupe les phrases identiques à un nombre près, on cherche pourquoi les nombres diffèrent, puis la loi tranche. La majorité peut se tromper. Le [notebook 7](notebooks/07_find_a_rule_that_changed.ipynb) le montre sur un pays inventé où nous avons placé les erreurs.
+
+## Limites de l’étude
+
+- **Des modèles ont écrit la référence** qui sert à noter les autres. Deux des juges, Claude Opus 5.6 et GPT-6.3 Astra, sont aussi candidats.
+- **Nous ne donnons aucun taux d'erreur pour les sites français.** Des personnes doivent d'abord lire un échantillon.
+- **C'est surtout un pays et une langue.** L'essai britannique est petit et n'a pas été relu.
+- **Certains choix ont été faits après avoir vu les résultats.** Voir le livre blanc méthodologique.
+- Google.org finance Bayes Impact, et des modèles de Google font partie de la comparaison.
 
 ## Ce que fait Civic Ontology
 
 - Écrire une règle une seule fois dans un fichier Markdown, avec sa source, sa date et ses conditions.
 - Repérer les pages qui la citent et les informations à revoir quand elle change.
 - Publier des pages, des tableaux et du JSON ou donner à un assistant accès aux faits publiables avec `civic serve mon-dossier --public`.
+
+![Une déclaration de naissance dans l'ontologie. La règle est écrite une fois et chaque cas particulier garde sa place.](docs/images/birth-graph-fr.png)
 
 ## Prise en main
 
@@ -33,6 +93,8 @@ La commande signale la [page des passeports](examples/valombre/pages/passport.md
 
 ## De la source à la publication
 
+[Voir le schéma complet de l’extraction et de la revue humaine (figure 2, PDF)](https://www.bayesimpact.org/documents/civic-ontology-preprint.fr.pdf#page=2)
+
 Un modèle peut proposer une information. Le logiciel vérifie que l’extrait cité existe. Une personne décide si la règle et ses conditions ont été bien comprises. La publication exclut les brouillons par défaut.
 
 | Commande | Rôle |
@@ -45,47 +107,9 @@ Un modèle peut proposer une information. Le logiciel vérifie que l’extrait c
 
 Consultez la [spécification](SPEC.md), les [recettes](recipes) et les [onze notebooks](notebooks). Le [premier exemple](notebooks/01_a_fact_is_a_line_of_code.ipynb) reprend Valombre. Le [lecteur XML](packs/demarches-fr) utilise douze fiches de Service-Public.gouv.fr / DILA.
 
-## Résultats publiés
+## À propos de Bayes Impact
 
-Le [document de travail](https://www.bayesimpact.org/documents/civic-ontology-preprint.fr.pdf) et le [livre blanc méthodologique](https://www.bayesimpact.org/documents/civic-ontology-white-paper.fr.pdf) présentent les travaux de décembre 2026. Les [données agrégées](notebooks/data/README.md) permettent de retracer les graphiques sans relancer les modèles. Voir aussi [Civic Ontology](https://www.bayesimpact.org/fr/research/civic-ontology/) et [Data Points](https://github.com/bayesimpact/datapoints).
-
-![Une déclaration de naissance dans l'ontologie. La règle est écrite une fois et chaque cas particulier garde sa place.](docs/images/birth-graph-fr.png)
-
-| | France | Europe |
-|---|---|---|
-| Sites publics | 17 489 avec des pages collectées | 26 159 recensés dans sept pays |
-| Pages où l'on cherche d'anciennes règles | 715 379 | 27 049 premières pages collectées |
-| Pages lues en entier par un modèle | 56 048 | Non renseigné |
-| Faits candidats relevés avec leur phrase source | 548 774 | Non renseigné |
-| Ontologie | 42 types, 180 propriétés, 39 relations | Essayée sur 200 pages britanniques |
-
-*Au 28 décembre 2026. Certains sites refusent d'être lus par un programme et nous les laissons de côté. Il s’agit de volumes de la chaîne de traitement, pas de faits validés indépendamment. Le corpus sous-jacent n’est pas diffusé ici : le texte des pages appartient à ses éditeurs.*
-
-### 1. Quel modèle pour quelle tâche ?
-
-Les [figures 4 et 5](https://www.bayesimpact.org/documents/civic-ontology-preprint.en.pdf) comparent les coûts et les scores par tâche. Les scores mesurent un accord avec une référence construite par des modèles. Certains juges participent aussi au classement. Le [notebook 9](notebooks/09_choose_a_model.ipynb) illustre la méthode avec des valeurs fictives.
-
-### 2. Où mettre le centime suivant ?
-
-![Onze comparaisons exploratoires avec intervalles à 95 %. Six excluent zéro, cinq l’incluent.](docs/images/experiments-fr.svg)
-
-Sur les tâches mesurées, une deuxième lecture trouve davantage de faits candidats par rapport à la référence construite par les modèles que l’auto-vérification. Donner l’ontologie pendant la lecture augmente aussi la couverture mesurée. Fusionner dix brouillons la réduit. Six intervalles sur onze excluent zéro, sans correction pour comparaisons multiples. Cela ne démontre pas l’exactitude des faits supplémentaires sans validation indépendante. [Notebook 10](notebooks/10_where_the_next_cent_goes.ipynb)
-
-### 3. Quand s'arrêter de lire ?
-
-La quatrième tranche de 10 000 pages apporte encore 62 932 nouveaux intitulés, 14 % de moins que la première. L’expérience sur le schéma compare un brouillon tiré de 500 pages à un autre tiré de 4 000 : écart mesuré de −1,2 point de couverture (intervalle à 95 % : −3,7 à +0,9), sans démonstration d’équivalence. [Notebook 11](notebooks/11_when_to_stop_reading.ipynb)
-
-### 4. Comment trouver une règle qui a changé, sans liste des règles ?
-
-On groupe les phrases identiques à un nombre près, on cherche pourquoi les nombres diffèrent, puis la loi tranche. La majorité peut se tromper. Le [notebook 7](notebooks/07_find_a_rule_that_changed.ipynb) le montre sur un pays inventé où nous avons placé les erreurs.
-
-### À garder en tête
-
-- **Des modèles ont écrit la référence** qui sert à noter les autres. Deux des juges, Claude Opus 5.6 et GPT-6.3 Astra, sont aussi candidats.
-- **Nous ne donnons aucun taux d'erreur pour les sites français.** Des personnes doivent d'abord lire un échantillon.
-- **C'est surtout un pays et une langue.** L'essai britannique est petit et n'a pas été relu.
-- **Certains choix ont été faits après avoir vu les résultats.** Voir le livre blanc méthodologique.
-- Google.org finance Bayes Impact, et des modèles de Google font partie de la comparaison.
+[Bayes Impact](https://www.bayesimpact.org/fr/) est une association technologique qui construit de l’IA pour les personnes qui ont besoin d’aide et celles qui les accompagnent. [Bayes Platform](https://www.bayesimpact.org/fr/platform/) aide les institutions publiques et les associations à construire leurs propres assistants.
 
 ## Contribuer
 
