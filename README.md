@@ -107,6 +107,14 @@ A model can propose a claim. The toolkit checks that the quoted words appear in 
 
 See the [specification](SPEC.md), [recipes](recipes) and [eleven notebooks](notebooks). The [first notebook](notebooks/01_a_fact_is_a_line_of_code.ipynb) walks through Valombre. The [XML reader](packs/demarches-fr) uses twelve official guides from Service-Public.gouv.fr / DILA.
 
+## RDF and European public services
+
+[Compare three procedures in JSON and RDF/Turtle](https://www.bayesimpact.org/research/civic-ontology/#formats). All three RDF examples passed the published SHACL checks for **CPSV-AP 3.2.0**, the European application profile for public services. PROV records the quoted passages. These checks cover only the examples. The public toolkit does not yet include an RDF exporter.
+
+## A shared source for agents
+
+Once a reviewer approves a correction to the shared source, every agent that reads it can use the updated rule. Paul Duan describes this principle in his [guide to agentic organization](https://github.com/pyduan/agentic-organization).
+
 ## About Bayes Impact
 
 [Bayes Impact](https://www.bayesimpact.org) is a technology nonprofit building AI for people who need help and the people who help them. [Bayes Platform](https://www.bayesimpact.org/platform/) enables public institutions and nonprofits to build AI grounded in their knowledge and services.

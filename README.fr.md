@@ -107,6 +107,14 @@ Un modèle peut proposer une information. Le logiciel vérifie que l’extrait c
 
 Consultez la [spécification](SPEC.md), les [recettes](recipes) et les [onze notebooks](notebooks). Le [premier exemple](notebooks/01_a_fact_is_a_line_of_code.ipynb) reprend Valombre. Le [lecteur XML](packs/demarches-fr) utilise douze fiches de Service-Public.gouv.fr / DILA.
 
+## RDF et services publics européens
+
+[Comparer trois démarches en JSON et en RDF/Turtle](https://www.bayesimpact.org/fr/research/civic-ontology/#formats). Les trois exemples RDF ont passé les contrôles SHACL publiés pour **CPSV-AP 3.2.0**, le profil d’application européen des services publics. PROV conserve les passages cités. Ces contrôles portent uniquement sur les trois exemples. Le toolkit public ne propose pas encore d’export RDF.
+
+## Une source commune pour les agents
+
+Une fois la correction validée dans la source commune, chaque agent qui la consulte peut appliquer la règle à jour. Paul Duan décrit ce principe dans son [guide de l’organisation agentique](https://github.com/pyduan/agentic-organization).
+
 ## À propos de Bayes Impact
 
 [Bayes Impact](https://www.bayesimpact.org/fr/) est une association technologique qui construit de l’IA pour les personnes qui ont besoin d’aide et celles qui les accompagnent. [Bayes Platform](https://www.bayesimpact.org/fr/platform/) aide les institutions publiques et les associations à construire leurs propres assistants.
