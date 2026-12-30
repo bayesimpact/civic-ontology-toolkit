@@ -49,20 +49,27 @@ def page(report, language):
             f'<script type="module" src="civic/view.mjs"></script>\n</head>\n<body>\n<h1>{name}</h1>\n<civic-ontology src="civic.json"></civic-ontology>\n<noscript><ul>{items}</ul></noscript>\n</body>\n</html>\n')
 
 
+def prepared(folder, day=None, parents=(), drafts=False):
+    """What may leave the folder: the model, the whole report, the public one, and a warning when drafts are in it."""
+    model, whole = folder.model(), folder.report(day, parents)
+    if whole["errors"]:
+        raise ValueError("\n".join(whole["errors"]))
+    report, notice = whole, ""
+    if drafts:
+        waiting = sum(bool(f.get("draft")) for f in whole["facts"])
+        french = str(model.get("language", "")).startswith("fr")
+        notice = f"Aperçu privé : {waiting} informations sur {len(whole['facts'])} n’ont été relues par personne." if french else f"Private preview: nobody has checked {waiting} of these {len(whole['facts'])} facts."
+        report = {**whole, "notice": notice, "facts": [{k: v for k, v in f.items() if k != "draft"} for f in whole["facts"]]}
+    return model, whole, cleared(engine.publish(report), folder.sources), notice
+
+
 def build(folder, out, day=None, parents=(), drafts=False):
     """Write everything to `out`. With `drafts`, facts nobody has checked are included, for a private preview."""
     out = Path(out)
     if out.resolve() == folder.root.resolve():
         raise ValueError("The output folder must differ from the source folder")
-    model, report = folder.model(), folder.report(day, parents)
-    if report["errors"]:
-        raise ValueError("\n".join(report["errors"]))
-    if drafts:
-        waiting = sum(bool(f.get("draft")) for f in report["facts"])
-        french = str(model.get("language", "")).startswith("fr")
-        report = {**report, "notice": f"Aperçu privé : {waiting} informations sur {len(report['facts'])} n’ont été relues par personne." if french else f"Private preview: nobody has checked {waiting} of these {len(report['facts'])} facts.", "facts": [{k: v for k, v in f.items() if k != "draft"} for f in report["facts"]]}
-    public, language = cleared(engine.publish(report), folder.sources), model.get("language", "en")
-
+    model, report, public, _ = prepared(folder, day, parents, drafts)
+    language = model.get("language", "en")
     values = {f["id"]: f["value"] for f in public["facts"]}
 
     def write(name, text):

@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import sys
 
-from . import __version__, engine, evidence
+from . import __version__, engine, evidence, rdf
 from .build import build
 from .coherence import MEANING, coherence
 from .collect import collect
@@ -158,6 +158,11 @@ def do_build(f, o):
     return out, f"{many(out['pages'], 'page')}, {many(out['views'], 'view')} and {many(out['facts'], 'fact')} written to {o.out}. {many(out['held_back'], 'fact')} held back (draft, internal or not reusable)."
 
 
+def do_rdf(f, o):
+    out = rdf.export(f, o.out, o.day, o.parents, o.drafts, o.base)
+    return out, f"{many(out['facts'], 'fact')} in {out['triples']} triples written to {o.out}, {many(out['services'], 'public service')} mapped. {many(out['held_back'], 'fact')} held back (draft, internal or not reusable). Validate separately with tools/check_cpsv_ap.py."
+
+
 def do_regenerate(f, o):
     out = regenerate(f, model_from(o.model, f.root, o.run_number), o.source, o.schema.read_text("utf-8") if o.schema else None)
     t = out["totals"]
@@ -245,6 +250,9 @@ def parser():
     add("copies", do_copies, "pages that repeat a value instead of citing it").add_argument("--write", action="store_true")
     p = add("build", do_build, "pages with their values, tables by theme, civic.json and the web view")
     p.add_argument("out", type=Path), p.add_argument("--drafts", action="store_true", help="include unchecked facts, for a private preview")
+    p = add("rdf", do_rdf, "the published facts in Turtle and JSON-LD, in CPSV-AP terms too when the folder holds cpsv-ap.json")
+    p.add_argument("out", type=Path), p.add_argument("--drafts", action="store_true", help="include unchecked facts, for a private preview")
+    p.add_argument("--base", metavar="IRI", help="start of every address, urn:civic:<scope>: by default")
     add("regenerate", do_regenerate, "extract again and compare, without writing anything", model=True, sources=True).add_argument("--schema", type=Path, help="another ONTOLOGY.md to try")
     add("score", do_score, "measure how well the facts answer questions.tsv, against the plain text")
     p = add("search", do_search, "find facts by words")

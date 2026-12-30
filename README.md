@@ -104,12 +104,17 @@ A model can propose a claim. The toolkit checks that the quoted words appear in 
 | `civic review` | Review the proposals |
 | `civic check` | Flag conflicting values and dates to check |
 | `civic build` | Generate the files for publication |
+| `civic rdf` | Export Turtle and JSON-LD with an optional CPSV-AP mapping |
 
 See the [specification](SPEC.md), [recipes](recipes) and [eleven notebooks](notebooks). The [first notebook](notebooks/01_a_fact_is_a_line_of_code.ipynb) walks through Valombre. The [XML reader](packs/demarches-fr) uses twelve official guides from Service-Public.gouv.fr / DILA.
 
 ## RDF and European public services
 
-[Compare three procedures in JSON and RDF/Turtle](https://www.bayesimpact.org/research/civic-ontology/#formats). All three RDF examples passed the published SHACL checks for **CPSV-AP 3.2.0**, the European application profile for public services. PROV records the quoted passages. These checks cover only the examples. The public toolkit does not yet include an RDF exporter.
+[Compare three procedures in JSON and RDF/Turtle](https://www.bayesimpact.org/research/civic-ontology/#formats). All three RDF examples passed the published SHACL checks for **CPSV-AP 3.2.0**, the European application profile for public services. PROV records the quoted passages. These checks cover only the examples. [Export and validate two fictional services](docs/RDF.md) with the official SHACL shapes.
+
+```sh
+uv run civic rdf examples/valombre-services /tmp/valombre-rdf --day 2026-12-30
+```
 
 ## A shared source for agents
 

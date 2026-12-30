@@ -1,0 +1,9 @@
+{
+ "publisher": "Town of Valombre",
+ "licence": "CC0 1.0",
+ "sources": [
+  { "id": "parking", "url": "https://valombre.example/parking", "reuse": "text" },
+  { "id": "address", "url": "https://valombre.example/address", "reuse": "text" },
+  { "id": "contact", "url": "https://valombre.example/contact", "reuse": "facts" }
+ ]
+}
