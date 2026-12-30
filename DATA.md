@@ -6,6 +6,7 @@ The MIT License covers the code. Each dataset keeps its own terms. A publisher p
 |---|---|---|---|
 | Invented country: 198 pages with planted errors | [examples/invented-country](examples/invented-country) | Bayes Impact, by a script | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Reuse it without asking |
 | Invented town and synthetic captures | [examples/valombre](examples/valombre), [examples/captures](examples/captures) | Bayes Impact | MIT, like the code |
+| Fictional public services for RDF | [Valombre services](examples/valombre-services) | Bayes Impact | MIT, like the code. Source declarations are fictional. |
 | 12 official French guides | [packs/demarches-fr/captures](packs/demarches-fr/captures) | Service-Public.gouv.fr / DILA, export of 30 December 2026 | [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). See [file, URL, date and update instructions](packs/demarches-fr/README.md) |
 | Measures: comparisons and label counts | [notebooks/data](notebooks/data) | Bayes Impact | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 

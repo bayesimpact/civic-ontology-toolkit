@@ -104,12 +104,17 @@ Un modèle peut proposer une information. Le logiciel vérifie que l’extrait c
 | `civic review` | Examiner les propositions |
 | `civic check` | Repérer les contradictions et les dates à vérifier |
 | `civic build` | Générer les fichiers à publier |
+| `civic rdf` | Exporter en Turtle et JSON-LD avec une correspondance CPSV-AP facultative |
 
 Consultez la [spécification](SPEC.md), les [recettes](recipes) et les [onze notebooks](notebooks). Le [premier exemple](notebooks/01_a_fact_is_a_line_of_code.ipynb) reprend Valombre. Le [lecteur XML](packs/demarches-fr) utilise douze fiches de Service-Public.gouv.fr / DILA.
 
 ## RDF et services publics européens
 
-[Comparer trois démarches en JSON et en RDF/Turtle](https://www.bayesimpact.org/fr/research/civic-ontology/#formats). Les trois exemples RDF ont passé les contrôles SHACL publiés pour **CPSV-AP 3.2.0**, le profil d’application européen des services publics. PROV conserve les passages cités. Ces contrôles portent uniquement sur les trois exemples. Le toolkit public ne propose pas encore d’export RDF.
+[Comparer trois démarches en JSON et en RDF/Turtle](https://www.bayesimpact.org/fr/research/civic-ontology/#formats). Les trois exemples RDF ont passé les contrôles SHACL publiés pour **CPSV-AP 3.2.0**, le profil d’application européen des services publics. PROV conserve les passages cités. Ces contrôles portent uniquement sur les trois exemples. [Exporter et valider deux services fictifs](docs/RDF.md) avec les règles SHACL officielles.
+
+```sh
+uv run civic rdf examples/valombre-services /tmp/valombre-rdf --day 2026-12-30
+```
 
 ## Une source commune pour les agents
 

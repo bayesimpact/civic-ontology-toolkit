@@ -1,0 +1,28 @@
+{
+ "profile": "CPSV-AP 3.2.0",
+ "catalogue": { "description": "The procedures of an invented town.", "publisher": { "id": "https://valombre.example/", "name": "Town of Valombre" } },
+ "types": {
+  "procedure": { "class": "cpsv:PublicService", "name": "dct:title", "why": "What the town does for a resident." },
+  "office": { "class": "cv:PublicOrganisation", "name": "skos:prefLabel", "why": "Every office held here is an identified public body." },
+  "area": { "class": "dct:Location", "name": "skos:prefLabel", "why": "A territory." },
+  "act": { "class": "eli:LegalResource", "name": "dct:title", "why": "A published rule." },
+  "online_service": { "class": "cv:Channel", "name": "dct:description", "why": "A way to reach the service." },
+  "desk": { "class": "cv:Channel", "name": "dct:description", "why": "A way to reach the service." }
+ },
+ "terms": {
+  "purpose": [{ "on": ["procedure"], "property": "dct:description", "why": "Says what the service is for." }],
+  "fee": [{ "on": ["procedure"], "property": "cv:hasCost", "class": "cv:Cost", "value": "dct:description", "why": "What the person pays." }],
+  "deadline": [{ "on": ["procedure"], "property": "cpsv:follows", "class": "cpsv:Rule", "value": "dct:description", "label": "dct:title", "why": "A rule of the service." }],
+  "condition": [{ "on": ["procedure"], "property": "cv:holdsRequirement", "class": "cv:Requirement", "value": "dct:title", "why": "A condition to meet." }],
+  "contact": [{ "on": ["procedure"], "property": "cv:contactPoint", "class": "cv:ContactPoint", "value": "dct:description", "why": "Where to ask." }],
+  "opening": [{ "on": ["desk"], "property": "cv:openingHours", "class": "time:TemporalEntity", "value": "dct:description", "why": "Hours in the words of the page." }],
+  "handled_by": [{ "on": ["procedure"], "property": "cv:hasCompetentAuthority", "class": "cv:PublicOrganisation", "why": "The body responsible." }],
+  "covers": [{ "on": ["office", "procedure"], "property": "dct:spatial", "class": "dct:Location", "why": "The territory." }],
+  "needs": [{ "on": ["procedure"], "property": "cpsv:hasInput", "class": "cv:Evidence", "value": "dct:title", "why": "A paper to bring." }],
+  "gives": [{ "on": ["procedure"], "property": "cpsv:produces", "class": "cv:Output", "value": "dct:title", "why": "What the person gets." }],
+  "based_on": [{ "on": ["procedure"], "property": "cv:hasLegalResource", "class": "eli:LegalResource", "why": "The rule behind it." }],
+  "made_with": [{ "on": ["procedure"], "property": "cv:hasChannel", "class": "cv:Channel", "why": "Where the request is made." }],
+  "before": [{ "on": ["procedure"], "property": "dct:requires", "class": "cpsv:PublicService", "inverse": true, "why": "If A comes before B, B requires A." }]
+ },
+ "none": { "types": {}, "terms": { "about": "The standard gives these classes a name, not a description.", "tip": "Advice is no rule. cpsv:follows would make it an obligation." } }
+}
