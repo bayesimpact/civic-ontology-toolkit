@@ -4,8 +4,9 @@ The check is done by code. A claim whose quote is not in the page, or whose rela
 """
 import re
 
-from .evidence import audit, prepare
+from .evidence import audit, counts, digest, prepare
 from .models import Pending
+from . import service_profile
 
 LIMIT = 30
 
@@ -72,16 +73,18 @@ def check(vocabulary, capture, claims):
     return audit(vocabulary, capture, {**envelope, "claims": place(capture["text"], claims)})
 
 
-def ask_each(folder, vocabulary, ask, ids=()):
+def ask_each(folder, vocabulary, ask, ids=(), profile=None):
     """Ask for the claims of every capture, or only those named. Yields the page, its claims and the model that answered."""
-    unknown, reviews, pending = set(ids) - folder.captures.keys(), folder.reviews, []
-    if unknown:
-        raise ValueError(f"No capture named {', '.join(sorted(unknown))}")
-    for id, capture in folder.captures.items():
-        if ids and id not in ids:
-            continue
+    reviews, pending = folder.reviews, []
+    for id, capture in folder.iter_captures(ids):
+        if profile and capture.get("sha256") != digest(capture["text"]):
+            raise ValueError(f"{id}: source_changed")
         try:
-            claims = ask(request(vocabulary, capture, reviews))
+            question = request(vocabulary, capture, reviews)
+            if profile:
+                question["instructions"] += "\n" + service_profile.GUIDE
+                question["Service mapping"] = profile
+            claims = ask(question)
         except Pending as wait:
             pending.append(str(wait))
             continue
@@ -90,12 +93,23 @@ def ask_each(folder, vocabulary, ask, ids=()):
         raise Pending("\n".join(pending))
 
 
-def extract(folder, ask, ids=()):
+def extract(folder, ask, ids=(), *, cpsv=False, summary=False):
     """Extract claims and keep the report of each page."""
     vocabulary, out = folder.vocabulary, {}
-    for id, capture, claims in ask_each(folder, vocabulary, ask, ids):
+    profile = service_profile.plan(folder) if cpsv else None
+    for id, capture, claims in ask_each(folder, vocabulary, ask, ids, profile):
         out[id] = {**check(vocabulary, capture, claims), "model": ask.name}
+        if profile:
+            service_profile.examine(out[id], capture, profile)
         folder.write(f"claims/{id}.json", out[id])
+        if summary:
+            report = out[id]
+            out[id] = counts(report)
+            out[id]["rejected"] = len(report["rejected"])
+            if profile:
+                services = report["cpsv"]["services"]
+                out[id].update(services=len(services), gaps=sum(bool(s["missing"]) for s in services),
+                               conditional=sum(s["conditional"] for s in services))
     return out
 
 

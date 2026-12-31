@@ -116,6 +116,8 @@ See the [specification](SPEC.md), [recipes](recipes) and [eleven notebooks](note
 uv run civic rdf examples/valombre-services /tmp/valombre-rdf --day 2026-12-30
 ```
 
+[Extract service evidence](docs/RDF.md#collect-evidence-during-extraction) with `civic extract town --cpsv`. The same request looks for the purpose, responsible public body and territorial scope.
+
 ## A shared source for agents
 
 Once a reviewer approves a correction to the shared source, every agent that reads it can use the updated rule. Paul Duan describes this principle in his [guide to agentic organization](https://github.com/pyduan/agentic-organization).
