@@ -116,6 +116,8 @@ Consultez la [spécification](SPEC.md), les [recettes](recipes) et les [onze not
 uv run civic rdf examples/valombre-services /tmp/valombre-rdf --day 2026-12-30
 ```
 
+[Extraire les éléments du service](docs/RDF.md#collect-evidence-during-extraction) avec `civic extract town --cpsv`. Le même appel recherche la finalité, l’autorité publique responsable et son ressort territorial.
+
 ## Une source commune pour les agents
 
 Une fois la correction validée dans la source commune, chaque agent qui la consulte peut appliquer la règle à jour. Paul Duan décrit ce principe dans son [guide de l’organisation agentique](https://github.com/pyduan/agentic-organization).

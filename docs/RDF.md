@@ -33,3 +33,21 @@ The second command compares the graphs and applies the [official SHACL shapes](h
 Valombre has two services. Both pass, and the checker catches 60 deliberate mutations. Use `--no-breaks` to skip mutations. Exit status 1 reports a mismatch, a failed constraint, a missed mutation or an export with no services. An empty check is inconclusive.
 
 The JSON report lists direct violations by service in `service_issues`, all violations in `nodes` and uncovered classes in `never_tested`. Check linked resources and the entire graph even when a service has no direct violations. SHACL cannot establish that the facts are true or that the catalogue is exhaustive.
+
+## Collect evidence during extraction
+
+For an existing folder with captures and a mapping, try the extraction in a private working copy. A new prompt requires new recordings. A live provider may charge for them. The commands below use the local agent workflow.
+
+```sh
+civic regenerate town --cpsv --model agent:editor
+civic extract town --cpsv --model agent:editor --json
+civic review town
+civic hold town --drafts
+civic rdf town private-preview --drafts
+```
+
+With `--cpsv`, the same request asks for the purpose, responsible public body and jurisdiction. The mapping must declare a literal description, a direct public service to public organisation relation and a direct public organisation to location relation. Use [the sample](../examples/valombre-services/cpsv-ap.json) as a template. A schema that maps a contact or a generic organisation to legal responsibility needs correction first. No additional model pass runs. The ordinary extraction prompt remains unchanged without this flag.
+
+The full claim file records which local claims support each service, unresolved fields, conditional links and the mapping fingerprint. Search for `cpsv.services` in `claims/*.json`. A missing field here means missing on that capture. The folder may contain other evidence. Unsupported objects and conditions are excluded from these mapped claims. A conservative English and French wording check can miss paraphrases or negations. All candidates still require a human decision. Verify the legal role, organisation identity, exceptions, and the geographical scope against the source.
+
+For large runs, split by jurisdiction and stable source identifiers. The CLI reads one capture at a time and stores per-document summaries in memory. An extraction replaces the selected claim files. Review changes with `regenerate` first. Compare the inventory with the original input, including documents with zero service claims, to detect omissions. Use the validator above on the entire reviewed output without `--drafts` before making any conformance statement.

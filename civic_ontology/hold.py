@@ -27,12 +27,13 @@ def hold(folder, draft=False):
     language, relations = model.get("language", "en"), model["relations"]
     entities = {e["id"]: e for e in model["entities"]}
     added, confirmed, waiting, skipped, links = [], [], 0, 0, []
+    versions = {key: c["sha256"] for key, c in folder.claims.items()}
     for x in review.items(folder):
         decision, capture = (x["review"] or {}).get("decision"), captures.get(x["document"])
         if decision == "reject" or (not decision and not draft):
             skipped, waiting = skipped + (decision == "reject"), waiting + (not decision)
             continue
-        if not capture or capture["sha256"] != folder.claims[x["document"]]["sha256"]:
+        if not capture or capture["sha256"] != versions[x["document"]]:
             waiting += 1  # the page changed since it was extracted
             continue
         final = {k: (x["review"] or {}).get(r) or x[f] for k, r, f in (("value", "value", "object"), ("condition", "conditions", "conditions"))}

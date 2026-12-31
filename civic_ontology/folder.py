@@ -104,10 +104,28 @@ class Folder:
     def sources(self):
         return {s["id"]: s for s in self.read("sources.json", {"sources": []})["sources"]}
 
+    def capture_paths(self):
+        return sorted([*(self.root / "captures").glob("*.json"), *(self.root / "local/captures").glob("*.json")], key=lambda p: p.name)
+
+    def iter_captures(self, ids=()):
+        """Index paths rather than retaining every document in memory."""
+        wanted, index = set(ids), {}
+        for path in self.capture_paths():
+            record = json.loads(path.read_text("utf-8"))
+            if not wanted or record["id"] in wanted:
+                index[record["id"]] = path
+        unknown = wanted - index.keys()
+        if unknown:
+            raise ValueError(f"No capture named {', '.join(sorted(unknown))}")
+        for key, path in index.items():
+            record = json.loads(path.read_text("utf-8"))
+            if record["id"] != key:
+                raise ValueError("Capture changed during extraction")
+            yield key, record
+
     @property
     def captures(self):
-        paths = sorted([*(self.root / "captures").glob("*.json"), *(self.root / "local/captures").glob("*.json")], key=lambda p: p.name)
-        return {c["id"]: c for c in (json.loads(p.read_text("utf-8")) for p in paths)}
+        return {c["id"]: c for c in (json.loads(p.read_text("utf-8")) for p in self.capture_paths())}
 
     @property
     def claims(self):

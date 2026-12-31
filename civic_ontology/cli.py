@@ -66,9 +66,16 @@ def do_freeze(f, o):
 
 
 def do_extract(f, o):
-    out = extract(f, model_from(o.model, f.root, o.run_number), o.source)
-    counts = {k: evidence.counts(r) for k, r in out.items()}
-    return counts, "\n".join(f"{k}: {many(c['claim'], 'claim')}, {len(out[k]['rejected'])} rejected" for k, c in counts.items())
+    counts = extract(f, model_from(o.model, f.root, o.run_number), o.source, cpsv=o.cpsv, summary=True)
+    lines = []
+    for key, row in counts.items():
+        line = f"{key}: {many(row['claim'], 'claim')}, {row['rejected']} rejected"
+        if o.cpsv:
+            line += f", {row['services']} service candidates, {row['gaps']} with missing fields, {row['conditional']} conditional"
+        else:
+            del row["rejected"]  # Keep the original JSON interface.
+        lines.append(line)
+    return counts, "\n".join(lines)
 
 
 def do_review(f, o):
@@ -164,7 +171,7 @@ def do_rdf(f, o):
 
 
 def do_regenerate(f, o):
-    out = regenerate(f, model_from(o.model, f.root, o.run_number), o.source, o.schema.read_text("utf-8") if o.schema else None)
+    out = regenerate(f, model_from(o.model, f.root, o.run_number), o.source, o.schema.read_text("utf-8") if o.schema else None, cpsv=o.cpsv)
     t = out["totals"]
     return out, "\n".join([f"{t['same']} same, {t['reworded']} reworded, {t['changed']} changed, {t['gone']} no longer found, {t['added']} new, {t['rejected']} rejected. Nothing was written.",
                            *(f"  changed  {p}: {c['before']['object']} -> {c['after']['object']}" for p, x in out["pages"].items() for c in x["changed"]),
@@ -232,7 +239,8 @@ def parser():
     p = add("induce", do_induce, "propose a vocabulary from the captures, as a draft", model=True, sources=True)
     p.add_argument("--name"), p.add_argument("--scope"), p.add_argument("--language", default="en")
     add("freeze", do_freeze, "record that a person approved the vocabulary").add_argument("--by", required=True)
-    add("extract", do_extract, "extract claims and check each quote", model=True, sources=True)
+    p = add("extract", do_extract, "extract claims and check each quote", model=True, sources=True)
+    p.add_argument("--cpsv", action="store_true", help="request service evidence using cpsv-ap.json in the same model call")
     p = add("review", do_review, "list what waits for a person, or record a decision")
     p.add_argument("claim", nargs="?"), p.add_argument("decision", nargs="?", choices=DECISIONS)
     p.add_argument("--by"), p.add_argument("--reason", default=""), p.add_argument("--value"), p.add_argument("--condition")
@@ -253,7 +261,9 @@ def parser():
     p = add("rdf", do_rdf, "the published facts in Turtle and JSON-LD, in CPSV-AP terms too when the folder holds cpsv-ap.json")
     p.add_argument("out", type=Path), p.add_argument("--drafts", action="store_true", help="include unchecked facts, for a private preview")
     p.add_argument("--base", metavar="IRI", help="start of every address, urn:civic:<scope>: by default")
-    add("regenerate", do_regenerate, "extract again and compare, without writing anything", model=True, sources=True).add_argument("--schema", type=Path, help="another ONTOLOGY.md to try")
+    p = add("regenerate", do_regenerate, "extract again and compare, without writing anything", model=True, sources=True)
+    p.add_argument("--cpsv", action="store_true", help="replay service evidence extraction")
+    p.add_argument("--schema", type=Path, help="another ONTOLOGY.md to try")
     add("score", do_score, "measure how well the facts answer questions.tsv, against the plain text")
     p = add("search", do_search, "find facts by words")
     p.add_argument("words", nargs="+"), p.add_argument("--limit", type=int, default=5)

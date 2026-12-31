@@ -5,6 +5,7 @@ Only a page that changed goes back to a model.
 """
 from .engine import impact_of
 from .folder import vocabulary_of
+from . import service_profile
 from .extract import align, ask_each, check
 from .induce import compare
 from .evidence import said
@@ -41,7 +42,7 @@ def _overlap(a, b):
     return any(x["start"] < y["end"] and y["start"] < x["end"] for x in a["evidence"] for y in b["evidence"])
 
 
-def regenerate(folder, ask, ids=(), schema=None):
+def regenerate(folder, ask, ids=(), schema=None, *, cpsv=False):
     """Extract again and say what would change. Nothing is written in the facts or the claims.
 
     `schema` is the text of another ONTOLOGY.md, to see what a new vocabulary would give before adopting it.
@@ -53,8 +54,11 @@ def regenerate(folder, ask, ids=(), schema=None):
     for x in review.items(folder):
         before.setdefault(x["document"], []).append(x)
     out = {"model": "", "pages": {}, "schema": compare(current, after), "unknown_terms": {}, "returned": []}
-    for id, capture, claims in ask_each(folder, vocabulary, ask, ids):
+    profile = service_profile.plan(folder, schema) if cpsv else None
+    for id, capture, claims in ask_each(folder, vocabulary, ask, ids, profile):
         report = check(vocabulary, capture, claims)
+        if profile:
+            service_profile.examine(report, capture, profile)
         out["model"] = ask.name
         new = [{**{f: i.get(f, "") for f in review.FIELDS}, "key": review.key(id, i), "evidence": i["evidence"]} for i in report["items"] if i["kind"] == "claim"]
         for r in report["rejected"]:
