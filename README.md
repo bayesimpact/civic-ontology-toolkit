@@ -110,13 +110,27 @@ See the [specification](SPEC.md), [recipes](recipes) and [eleven notebooks](note
 
 ## RDF and European public services
 
-[Compare three procedures in JSON and RDF/Turtle](https://www.bayesimpact.org/research/civic-ontology/#formats). All three RDF examples passed the published SHACL checks for **CPSV-AP 3.2.0**, the European application profile for public services. PROV records the quoted passages. These checks cover only the examples. [Export and validate two fictional services](docs/RDF.md) with the official SHACL shapes.
+[Compare three procedures in JSON and RDF/Turtle](https://www.bayesimpact.org/research/civic-ontology/#formats). All three RDF examples passed the published SHACL checks for **CPSV-AP 3.2.0**, the European application profile for public services. PROV records the quoted passages. [Export and validate two fictional services](docs/RDF.md) with the official SHACL shapes.
 
 ```sh
 uv run civic rdf examples/valombre-services /tmp/valombre-rdf --day 2026-12-30
 ```
 
 [Extract service evidence](docs/RDF.md#collect-evidence-during-extraction) with `civic extract town --cpsv`. The same request looks for the purpose, responsible public body and territorial scope.
+
+### Who receives the application and who decides?
+
+RDF lets two directories link a procedure to the same organisation and territory. A town hall can receive an application and another public body can examine it. The power to decide requires separate evidence. A file can pass structural checks with the wrong town hall.
+
+**Exploratory follow-up, 31 December 2026**, separate from the working paper. Grouping 5,881 entries gave us an estimated 4,281 service and municipality pairs to review. All 820 simulated services across 698 municipalities passed SHACL checks. Separate checks caught all 1,640 deliberate swaps of a municipality or public body.
+
+We found all nine reception points selected because the passage named them. We recovered the territorial rule for 722 of the remaining 811 cases (89.0%). We could not recheck the other 89. These figures cannot tell us how often the authority was correctly identified.
+
+[Compare the four service families](https://www.bayesimpact.org/research/civic-ontology/#cpsv) · [Methods and detailed results](docs/RDF.md#french-pilot-31-december-2026)
+
+### Research and contributions
+
+How can we distinguish local evidence from a national rule repeated on a municipal website? [Contribute a fictional case](CONTRIBUTING.md) with two organisations, an expired delegation and links that should pass or fail. Specify who receives, examines and decides the application.
 
 ## A shared source for agents
 
