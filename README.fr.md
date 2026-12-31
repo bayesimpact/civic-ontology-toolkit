@@ -110,13 +110,27 @@ Consultez la [spécification](SPEC.md), les [recettes](recipes) et les [onze not
 
 ## RDF et services publics européens
 
-[Comparer trois démarches en JSON et en RDF/Turtle](https://www.bayesimpact.org/fr/research/civic-ontology/#formats). Les trois exemples RDF ont passé les contrôles SHACL publiés pour **CPSV-AP 3.2.0**, le profil d’application européen des services publics. PROV conserve les passages cités. Ces contrôles portent uniquement sur les trois exemples. [Exporter et valider deux services fictifs](docs/RDF.md) avec les règles SHACL officielles.
+[Comparer trois démarches en JSON et en RDF/Turtle](https://www.bayesimpact.org/fr/research/civic-ontology/#formats). Les trois exemples RDF ont passé les contrôles SHACL publiés pour **CPSV-AP 3.2.0**, le profil d’application européen des services publics. PROV conserve les passages cités. [Exporter et valider deux services fictifs](docs/RDF.md) avec les règles SHACL officielles.
 
 ```sh
 uv run civic rdf examples/valombre-services /tmp/valombre-rdf --day 2026-12-30
 ```
 
 [Extraire les éléments du service](docs/RDF.md#collect-evidence-during-extraction) avec `civic extract town --cpsv`. Le même appel recherche la finalité, l’autorité publique responsable et son ressort territorial.
+
+### Qui reçoit et qui décide ?
+
+Le RDF permet à deux annuaires de relier une démarche au même organisme et au même territoire. Un dossier peut être déposé en mairie et instruit par une intercommunalité. La décision demande une preuve distincte. Un fichier peut passer les contrôles de structure avec la mauvaise mairie.
+
+**Essai exploratoire du 31 décembre 2026**, distinct du document de travail. Sur 5 881 entrées, nous estimons à 4 281 le nombre de couples démarche-commune à examiner. Les 820 simulations exportées dans 698 communes passent les contrôles SHACL. Un contrôle séparé a détecté les 1 640 permutations volontaires de commune ou d’autorité.
+
+Nous avons retrouvé les neuf guichets choisis parce que leur nom figurait dans le passage. Sur les 811 autres dossiers, nous avons retrouvé la règle territoriale dans 722 cas (89,0 %). Les 89 restants n’ont pas pu être relus. Cette mesure ne permet pas d’estimer la proportion d’autorités correctement identifiées.
+
+[Comparer les quatre familles de démarches](https://www.bayesimpact.org/fr/research/civic-ontology/#cpsv) · [Méthode et résultats détaillés](docs/RDF.md#french-pilot-31-december-2026)
+
+### Recherche et contributions
+
+Comment distinguer une preuve locale d’une règle nationale reprise sur un site communal ? [Proposez un cas fictif](CONTRIBUTING.md) avec deux organismes, une délégation expirée et les liens attendus ou à rejeter. Précisez qui reçoit, qui instruit et qui décide.
 
 ## Une source commune pour les agents
 
